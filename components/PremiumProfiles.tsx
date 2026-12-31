@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import { proxiedUrl } from '@/utils/supabase/url'
 
 export default function PremiumProfiles() {
   const [profiles, setProfiles] = useState<any[]>([])
@@ -18,7 +19,7 @@ export default function PremiumProfiles() {
       {profiles.map(profile => (
         <Link key={profile.id} href={`/profile/${profile.display_name}`}>
           <div className="bg-yellow-50 border border-yellow-300 rounded-lg shadow p-4 flex flex-col items-center hover:shadow-lg transition">
-            <img src={profile.avatar_url} alt={profile.name} className="w-20 h-20 rounded-full mb-2 object-cover border-2 border-yellow-400" />
+            <img src={proxiedUrl(profile.avatar_url)} alt={profile.name} className="w-20 h-20 rounded-full mb-2 object-cover border-2 border-yellow-400" />
             <div className="font-bold flex items-center gap-1">
               {profile.name}
               <span title="پریمیوم" className="text-yellow-500">★</span>

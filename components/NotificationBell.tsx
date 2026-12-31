@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { createClient } from '@/utils/supabase/client'
 import { Bell } from 'lucide-react'
+import { proxiedUrl } from '@/utils/supabase/url'
 
 interface Notification {
   id: string
@@ -107,7 +108,7 @@ export default function NotificationBell() {
         return (
           <div className="flex items-start p-4 hover:bg-gray-50">
             <img
-              src={notification.sender.avatar_url || '/default-avatar.png'}
+              src={proxiedUrl(notification.sender.avatar_url || '/default-avatar.png')}
               alt=""
               className="w-10 h-10 rounded-full"
             />
@@ -136,7 +137,7 @@ export default function NotificationBell() {
         return (
           <div className="flex items-start p-4 hover:bg-gray-50">
             <img
-              src={notification.sender.avatar_url || '/default-avatar.png'}
+              src={proxiedUrl(notification.sender.avatar_url || '/default-avatar.png')}
               alt=""
               className="w-10 h-10 rounded-full"
             />

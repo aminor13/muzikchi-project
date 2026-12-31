@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import roleData from '@/data/category_role.json'
+import { proxiedUrl } from '@/utils/supabase/url'
 
 // نقش‌ها (flat)
 const allRoles = roleData.flatMap((cat: any) => cat.roles).filter(Boolean);
@@ -120,7 +121,7 @@ export default function ProfileCarousel({ title, apiEndpoint, emptyMessage }: Pr
               {/* Avatar */}
               <div className="w-24 h-24 mx-auto mb-4 relative">
                 <img
-                  src={currentProfile.avatar_url || '/default-avatar.png'}
+                  src={proxiedUrl(currentProfile.avatar_url || '/default-avatar.png')}
                   alt={currentProfile.name}
                   className="w-full h-full object-cover rounded-full border-2 border-orange-500"
                 />

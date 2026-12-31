@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { formatTimeToPersian } from '@/app/utils/dateUtils'
 import Link from 'next/link'
 import { Metadata } from 'next'
+import { proxiedUrl } from '@/utils/supabase/url'
 
 type Props = {
   params: Promise<{ id: string }>
@@ -54,7 +55,7 @@ export default async function EventPage({ params }: Props) {
             <div className="md:w-1/2 w-full p-4 md:p-8 flex items-center justify-center bg-gray-900 border-b md:border-b-0 md:border-l border-gray-700">
               <div className="max-w-full max-h-[70vh] flex items-center justify-center">
                 <img
-                  src={event.poster_url}
+                  src={proxiedUrl(event.poster_url)}
                   alt={event.title}
                   className="w-auto h-auto max-w-full max-h-full object-contain rounded-lg shadow-xl"
                 />

@@ -10,6 +10,7 @@ export async function middleware(req: NextRequest) {
 
   // Skip middleware for static files, api routes, and Supabase auth callbacks
   if (
+    pathname.startsWith('/supabase') ||
     pathname.startsWith('/_next') ||
     pathname.startsWith('/api') ||
     pathname.startsWith('/auth') ||

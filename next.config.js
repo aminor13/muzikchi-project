@@ -29,6 +29,14 @@ const nextConfig = {
       },
     ]
   },
+    async rewrites() {
+    return [
+      {
+        source: '/supabase/:path*',
+        destination: 'https://aegxzleyzzqtihdmgosm.supabase.co/:path*',
+      },
+    ]
+  },
   images: {
     domains: ['aegxzleyzzqtihdmgosm.supabase.co']
   }

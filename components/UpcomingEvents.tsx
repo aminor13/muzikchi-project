@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
 import { formatTimeToPersian, formatDateForDisplay  } from '@/app/utils/dateUtils'
+import { proxiedUrl } from '@/utils/supabase/url'
 
 
 interface Event {
@@ -113,7 +114,7 @@ export default function UpcomingEvents() {
                       <div className="relative w-full" style={{ aspectRatio: '4/5' }}> 
                         {currentEvent.image_url ? (
                           <img
-                            src={currentEvent.image_url}
+                            src={proxiedUrl(currentEvent.image_url)}
                             alt={currentEvent.title}
                             className="absolute inset-0 w-full h-full object-contain bg-gray-900 rounded-t-lg"
                           />

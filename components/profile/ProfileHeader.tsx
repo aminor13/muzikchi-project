@@ -1,4 +1,5 @@
 import { Database } from '@/types/supabase'
+import { proxiedUrl } from '@/utils/supabase/url'
 
 type Profile = Database['public']['Tables']['profiles']['Row'] & {
   type?: 'musician' | 'band' | 'business'
@@ -21,7 +22,7 @@ export default function ProfileHeader({ profile }: ProfileHeaderProps) {
           <div className="w-32 h-32 rounded-full border-4 border-white shadow-lg overflow-hidden">
             {profile.avatar_url ? (
               <img 
-                src={profile.avatar_url} 
+                src={proxiedUrl(profile.avatar_url)} 
                 alt={profile.display_name || ''}
                 className="w-full h-full object-cover"
               />

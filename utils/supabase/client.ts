@@ -24,10 +24,16 @@ export const createClient = () => {
     return supabaseClient
   }
 
+  const url =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}/supabase`
+      : process.env.NEXT_PUBLIC_SUPABASE_URL!
+
   supabaseClient = createBrowserClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    url,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
+      cookieOptions: { name: 'sb-aegxzleyzzqtihdmgosm-auth-token' },
       auth: {
         persistSession: true,
         autoRefreshToken: true,

@@ -9,6 +9,7 @@ import 'react-time-picker/dist/TimePicker.css'
 import './TimePicker.css'
 import PersianDatePicker from '@/app/components/PersianDatePicker'
 import provinceCityData from '@/data/province_city.json'
+import { proxiedUrl } from '@/utils/supabase/url'
 
 // --- تغییرات در اینجا اعمال شده است ---
 
@@ -457,7 +458,7 @@ export default function EventForm({ userId, initialData }: EventFormProps) {
             // حذف نسبت ابعاد ثابت (aspect-[16/9]) برای نمایش صحیح پوسترهای عمودی و مربعی
             <div className="relative w-full max-h-96 bg-gray-800 rounded-lg overflow-hidden border border-gray-700">
               <img 
-                src={posterPreview} 
+                src={proxiedUrl(posterPreview)} 
                 alt="پیش‌نمایش پوستر" 
                 className="block w-auto h-auto max-w-full max-h-96 object-contain mx-auto"
               />

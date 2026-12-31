@@ -8,6 +8,7 @@ import LinkExtension from '@tiptap/extension-link'
 import ImageExtension from '@tiptap/extension-image'
 import Youtube from '@tiptap/extension-youtube'
 import Heading from '@tiptap/extension-heading'
+import { proxiedUrl } from '@/utils/supabase/url'
 
 interface BlogEditorProps {
   post?: BlogPost
@@ -265,7 +266,7 @@ export default function BlogEditor({ post, onSave, onCancel }: BlogEditorProps) 
             <div>
               {localPreview || featuredImageUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={localPreview || featuredImageUrl} alt="پیش‌نمایش" className="w-full h-32 object-cover rounded-lg border border-gray-700" />
+                <img src={proxiedUrl(localPreview || featuredImageUrl)} alt="پیش‌نمایش" className="w-full h-32 object-cover rounded-lg border border-gray-700" />
               ) : (
                 <div className="w-full h-32 bg-gray-700 rounded-lg border border-gray-600 flex items-center justify-center text-gray-400">
                   بدون پیش‌نمایش

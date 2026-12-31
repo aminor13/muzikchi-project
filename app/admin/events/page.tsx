@@ -5,6 +5,7 @@ import { createClient } from '@/utils/supabase/client'
 import { formatTimeToPersian } from '@/app/utils/dateUtils'
 import { redirect, useRouter } from 'next/navigation'
 import AdminEventActions from './AdminEventActions'
+import { proxiedUrl } from '@/utils/supabase/url'
 
 const TABS = [
   { key: 'pending', label: 'در انتظار تایید' },
@@ -151,7 +152,7 @@ export default function AdminEventsPage() {
                       {event.poster_url && (
                         <div className="relative aspect-[16/9]">
                           <img
-                            src={event.poster_url}
+                            src={proxiedUrl(event.poster_url)}
                             alt={event.title}
                             className="absolute inset-0 w-full h-full object-contain bg-gray-100 rounded"
                           />

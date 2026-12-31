@@ -11,6 +11,7 @@ import instrumentGroups from '@/data/instruments'
 import CompleteProfileModal from '@/app/components/CompleteProfileModal'
 import { useUser } from '@/context/userContext'
 import { User as UserIcon, Wrench, MapPin, Music2 } from 'lucide-react'
+import { proxiedUrl } from '@/utils/supabase/url'
 
 interface CompleteProfileFormProps {
   userId: string
@@ -650,7 +651,7 @@ export default function CompleteProfileForm({ userId, initialProfile, provinces,
                 <div className="flex items-center gap-4">
                   {form.avatar_url ? (
                     <img
-                      src={form.avatar_url}
+                      src={proxiedUrl(form.avatar_url)}
                       alt="پروفایل"
                       className="h-20 w-20 rounded-full object-cover border"
                     />

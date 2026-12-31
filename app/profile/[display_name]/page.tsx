@@ -14,6 +14,7 @@ import { redirect } from 'next/navigation'
 import TeachingRequestButton from '@/app/components/TeachingRequestButton'
 import ImageGalleryModal from '@/app/components/ImageGalleryModal'
 import GallerySection from '@/app/components/GallerySection'
+import { proxiedUrl } from '@/utils/supabase/url'
 
 // تعریف ثوابت و توابع کمکی مورد نیاز در سطح ماژول برای استفاده در generateMetadata و کامپوننت
 const roleLabels: Record<string, string> = {
@@ -594,7 +595,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ displa
           {/* Blurred background from avatar */}
           {profile.avatar_url && (
             <img
-              src={profile.avatar_url}
+              src={proxiedUrl(profile.avatar_url)}
               alt="avatar-bg"
               className="absolute inset-0 w-full h-full object-cover opacity-30 blur-sm"
             />
@@ -602,7 +603,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ displa
           <div className="relative z-10 flex items-end w-full max-w-5xl mx-auto px-6 pb-4">
             <div className="flex items-end gap-6 w-full">
               <img
-                src={profile.avatar_url}
+                src={proxiedUrl(profile.avatar_url)}
                 alt={profile.name}
                 className="w-32 h-32 rounded-full border-4 border-white shadow-lg object-cover bg-white"
               />
@@ -1197,7 +1198,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ displa
                         <div className="absolute inset-0 flex items-center justify-center text-4xl">
                           {event.poster_url ? (
                             <img
-                              src={event.poster_url}
+                              src={proxiedUrl(event.poster_url)}
                               alt={event.title}
                               className="w-full h-full object-cover transition-transform group-hover:scale-105"
                             />
@@ -1240,7 +1241,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ displa
                         <div className="absolute inset-0 flex items-center justify-center text-4xl">
                           {event.poster_url ? (
                             <img
-                              src={event.poster_url}
+                              src={proxiedUrl(event.poster_url)}
                               alt={event.title}
                               className="w-full h-full object-cover"
                             />

@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import roleData from '@/data/category_role.json'
+import { proxiedUrl } from '@/utils/supabase/url'
 
 // نقش‌ها (flat)
 const allRoles = roleData.flatMap((cat: any) => cat.roles).filter(Boolean);
@@ -66,7 +67,7 @@ export default function FeaturedProfiles() {
               <div className="bg-gray-800 rounded-xl flex flex-col items-center hover:shadow-lg transition border border-gray-700 cursor-pointer hover:border-orange-500">
                 <div className="w-full relative" style={{ paddingBottom: '100%' }}>
                   <img
-                    src={profile.avatar_url || '/default-avatar.png'}
+                    src={proxiedUrl(profile.avatar_url || '/default-avatar.png')}
                     alt={profile.name}
                     className="absolute inset-0 w-full h-full object-cover rounded-t-xl"
                   />

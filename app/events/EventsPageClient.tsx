@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 import provinceCityData from '@/data/province_city.json'
 import { formatTimeToPersian } from '@/app/utils/dateUtils'
 import Link from 'next/link'
+import { proxiedUrl } from '@/utils/supabase/url'
 
 function useJalaliDate(date: string) {
   const [jalali, setJalali] = useState<string>('...')
@@ -74,7 +75,7 @@ export default function EventsPageClient({ events }: { events: any[] }) {
                 <div className="relative aspect-[4/5]"> 
                   {event.poster_url ? (
                     <img
-                      src={event.poster_url}
+                      src={proxiedUrl(event.poster_url)}
                       alt={event.title}
                       className="absolute inset-0 w-full h-full object-contain bg-gray-800"
                     />

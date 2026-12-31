@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { proxiedUrl } from '@/utils/supabase/url'
 
 interface Image {
   url: string;
@@ -90,7 +91,7 @@ export default function ImageGalleryModal() {
       {/* Main image */}
       <div className="relative max-w-[90vw] max-h-[90vh]">
         <img
-          src={images[currentIndex]?.url}
+          src={proxiedUrl(images[currentIndex]?.url)}
           alt={images[currentIndex]?.title || `تصویر ${currentIndex + 1}`}
           className="max-w-full max-h-[90vh] object-contain"
           onLoad={() => setIsLoading(false)}
@@ -126,7 +127,7 @@ export default function ImageGalleryModal() {
             }`}
           >
             <img
-              src={image.url}
+              src={proxiedUrl(image.url)}
               alt={image.title || `تصویر ${idx + 1}`}
               className="w-full h-full object-cover rounded"
             />

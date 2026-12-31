@@ -1,6 +1,7 @@
 'use client'
 import { BlogCategory, BlogPost } from '@/types/blog'
 import Link from 'next/link'
+import { proxiedUrl } from '@/utils/supabase/url'
 
 interface BlogSidebarProps {
   categories: BlogCategory[]
@@ -52,7 +53,7 @@ export default function BlogSidebar({ categories, recentPosts, popularPosts }: B
                 {post.featured_image_url && (
                   <div className="w-16 h-16 bg-gray-800 rounded-lg overflow-hidden flex-shrink-0">
                     <img
-                      src={post.featured_image_url}
+                      src={proxiedUrl(post.featured_image_url)}
                       alt={post.title}
                       className="w-full h-full object-cover"
                     />

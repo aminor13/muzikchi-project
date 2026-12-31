@@ -1,3 +1,4 @@
+import { proxiedUrl } from '@/utils/supabase/url'
 'use client';
 
 interface GallerySectionProps {
@@ -35,7 +36,7 @@ export default function GallerySection({ gallery }: GallerySectionProps) {
               }}
             >
               <img 
-                src={img.url} 
+                src={proxiedUrl(img.url)} 
                 alt={img.title || `تصویر ${idx + 1}`} 
                 className="w-32 h-32 object-cover rounded-lg border border-gray-700 transition-transform duration-300 group-hover:scale-105"
               />
@@ -75,7 +76,7 @@ export default function GallerySection({ gallery }: GallerySectionProps) {
               >
                 {thumbnail && (
                   <div className="relative w-32 h-20 flex-shrink-0">
-                    <img src={thumbnail} alt="" className="w-full h-full object-cover rounded" />
+                    <img src={proxiedUrl(thumbnail)} alt="" className="w-full h-full object-cover rounded" />
                     <div className="absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 rounded">
                       <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />

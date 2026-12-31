@@ -3,6 +3,7 @@ import { formatTimeToPersian } from '@/app/utils/dateUtils'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import DeleteEventButton from './DeleteEventButton'
+import { proxiedUrl } from '@/utils/supabase/url'
 
 export default async function MyEventsPage() {
   const supabase = await createClient()
@@ -41,7 +42,7 @@ export default async function MyEventsPage() {
       <div className="relative aspect-[16/9]">
         {event.poster_url ? (
           <img
-            src={event.poster_url}
+            src={proxiedUrl(event.poster_url)}
             alt={event.title}
             className="absolute inset-0 w-full h-full object-contain bg-gray-800"
           />

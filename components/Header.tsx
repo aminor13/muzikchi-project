@@ -107,50 +107,17 @@ export default function Header() {
   }, [loadPendingCounts])
 
   // Subscribe to realtime changes affecting invite counts
+    // به‌روزرسانی شمارنده‌ها: هر ۶۰ ثانیه و هنگام برگشت به تب
   useEffect(() => {
     if (!user) return
-
-    const channels = [] as any[]
-
-    // Changes to invites sent to me (band_members where I am member)
-    channels.push(
-      supabase
-        .channel(`hdr-band-members-member-${user.id}`)
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'band_members', filter: `member_id=eq.${user.id}` }, () => {
-          loadPendingCounts()
-        })
-        .subscribe()
-    )
-
-    // Changes to requests to my band (band_members where I am band)
-    const bandId = (profile as any)?.id as string | undefined
-    if (bandId && (profile as any)?.category === 'band') {
-      channels.push(
-        supabase
-          .channel(`hdr-band-members-band-${bandId}`)
-          .on('postgres_changes', { event: '*', schema: 'public', table: 'band_members', filter: `band_id=eq.${bandId}` }, () => {
-            loadPendingCounts()
-          })
-          .subscribe()
-      )
-    }
-
-    // Changes to teacher invites (school_teachers where I am teacher)
-    channels.push(
-      supabase
-        .channel(`hdr-school-teachers-${user.id}`)
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'school_teachers', filter: `teacher_id=eq.${user.id}` }, () => {
-          loadPendingCounts()
-        })
-        .subscribe()
-    )
-
+    const id = setInterval(loadPendingCounts, 60000)
+    const onFocus = () => loadPendingCounts()
+    window.addEventListener('focus', onFocus)
     return () => {
-      channels.forEach((ch) => {
-        try { supabase.removeChannel(ch) } catch {}
-      })
+      clearInterval(id)
+      window.removeEventListener('focus', onFocus)
     }
-  }, [user, profile, supabase, loadPendingCounts])
+  }, [user, loadPendingCounts])
 
   ///console.log('Header: Current user:', user)
 

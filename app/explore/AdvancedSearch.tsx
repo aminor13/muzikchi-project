@@ -9,6 +9,7 @@ import instrumentGroups from '@/data/instruments.js';
 import Link from "next/link";
 import InfiniteScroll from 'react-infinite-scroll-component';
 import { motion, AnimatePresence } from 'framer-motion'; 
+import { proxiedUrl } from '@/utils/supabase/url'
 
 // 👈 تابع کمکی برای همسان‌سازی نویسه‌ها و جستجو از ابتدا
 const normalizeText = (text: string) => text.toLowerCase().replace(/ی/g, 'ي').replace(/ک/g, 'ك');
@@ -865,7 +866,7 @@ export default function AdvancedSearch() {
                     <div className="bg-gray-800 rounded-xl hover:shadow-lg transition border border-gray-700 cursor-pointer hover:border-orange-500">
                       <div className="w-full relative" style={{ paddingBottom: '100%' }}>
                         <img
-                          src={profile.avatar_url || '/default-avatar.png'}
+                          src={proxiedUrl(profile.avatar_url || '/default-avatar.png')}
                           alt={profile.name || profile.display_name}
                           className="absolute inset-0 w-full h-full object-cover rounded-t-xl"
                         />

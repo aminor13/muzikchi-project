@@ -10,6 +10,7 @@ import categoryRoles from '@/data/category_role.json'
 import instrumentGroups from '@/data/instruments'
 import { instrumentGroups as schoolInstrumentGroups } from '@/data/school_instruments'
 import { deleteProfile } from '@/app/actions/profile'
+import { proxiedUrl } from '@/utils/supabase/url'
 
 interface Instrument {
   id: string
@@ -923,7 +924,7 @@ export default function EditProfileForm({ userId, initialProfile, provinces, cat
               <div className="flex items-center gap-4">
                 {form.avatar_url ? (
                   <img
-                    src={form.avatar_url}
+                    src={proxiedUrl(form.avatar_url)}
                     alt="پروفایل"
                     className="h-20 w-20 rounded-full object-cover border"
                   />
@@ -1262,7 +1263,7 @@ export default function EditProfileForm({ userId, initialProfile, provinces, cat
             <div className="flex gap-2 flex-wrap mb-2">
               {galleryImages.map((img, idx) => (
                 <div key={idx} className="relative">
-                  <img src={img} className="w-24 h-24 object-cover rounded border" />
+                  <img src={proxiedUrl(img)} className="w-24 h-24 object-cover rounded border" />
                   <button type="button" className="absolute top-0 right-0 bg-red-500 text-white rounded-full p-1" onClick={() => handleDeleteGalleryItem(img, 'image')}>×</button>
                 </div>
               ))}
@@ -1308,7 +1309,7 @@ export default function EditProfileForm({ userId, initialProfile, provinces, cat
 
                 return (
                   <li key={idx} className="flex items-center gap-2">
-                    {thumbnail && <img src={thumbnail} alt="preview" className="w-16 h-10 object-cover rounded" />}
+                    {thumbnail && <img src={proxiedUrl(thumbnail)} alt="preview" className="w-16 h-10 object-cover rounded" />}
                     <div>
                       <div className="font-bold text-white ">{video.title}</div>
                       <a href={video.url} target="_blank" rel="noopener noreferrer" className="text-orange-400 underline">{video.url}</a>

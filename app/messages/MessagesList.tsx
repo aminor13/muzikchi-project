@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Message } from '@/app/admin/messages/types';
-import { createBrowserClient } from '@supabase/ssr';
+import { createClient } from '@/utils/supabase/client';
 import { useToast } from '@/components/ui/use-toast';
 
 interface MessagesListProps {
@@ -16,10 +16,7 @@ export default function MessagesList({ initialMessages }: MessagesListProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
-  const supabase = createBrowserClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  );
+  const supabase = createClient();
 
   const handleReply = async (messageId: string) => {
     if (!replyText.trim()) return;
