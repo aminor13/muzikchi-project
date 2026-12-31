@@ -1,5 +1,6 @@
-import { proxiedUrl } from '@/utils/supabase/url'
 'use client'
+import { proxiedUrl } from '@/utils/supabase/url'
+
 
 export default function EventImage({ src, alt }: { src: string; alt: string }) {
   return (

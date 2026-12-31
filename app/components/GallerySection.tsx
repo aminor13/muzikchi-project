@@ -1,5 +1,7 @@
-import { proxiedUrl } from '@/utils/supabase/url'
+
 'use client';
+import { proxiedUrl } from '@/utils/supabase/url'
+
 
 interface GallerySectionProps {
   gallery: Array<{
